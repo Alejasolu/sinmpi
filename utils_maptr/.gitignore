@@ -1,0 +1,14 @@
+# Checkpoints and experiments
+ckpts/
+*.pt
+*.pkl
+
+# Rendered outputs
+*.png
+*.jpg
+*.mp4
+
+# Other generated stuff
+*.npy
+*.npz
+

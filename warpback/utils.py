@@ -4,9 +4,20 @@ import torch
 import torch.nn.functional as F
 from torchvision.utils import save_image
 from torchvision import transforms
-from pytorch3d.renderer.mesh import rasterize_meshes
-from pytorch3d.structures import Meshes
-from pytorch3d.ops import interpolate_face_attributes
+
+try:
+    from pytorch3d.renderer.mesh import rasterize_meshes
+    from pytorch3d.structures import Meshes
+    from pytorch3d.ops import interpolate_face_attributes
+except ImportError:
+    print("PyTorch3D not installed; continuing without 3D ops.")
+    def rasterize_meshes(*args, **kwargs):
+        raise NotImplementedError("rasterize_meshes is not available because PyTorch3D is not installed.")
+    class Meshes:
+        def __init__(self, *args, **kwargs):
+            raise NotImplementedError("Meshes is not available because PyTorch3D is not installed.")
+    def interpolate_face_attributes(*args, **kwargs):
+        raise NotImplementedError("interpolate_face_attributes is not available because PyTorch3D is not installed.")
 
 
 class RGBDRenderer:

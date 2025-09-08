@@ -92,7 +92,17 @@ class System(LightningModule):
         scheduler = MultiStepLR(self.optimizer, milestones=[20], 
                             gamma=0.1)
 
-        return [self.optimizer], [scheduler]  
+        #return [self.optimizer], [scheduler]  
+
+        return {
+        "optimizer": self.optimizer,
+        "lr_scheduler": {
+            "scheduler": scheduler,
+            "interval": "epoch",
+            "frequency": 1,
+            "name": "multistep_lr",
+        },
+        }
 
 
     def training_step(self, batch, batch_idx, optimizer_idx=0):
